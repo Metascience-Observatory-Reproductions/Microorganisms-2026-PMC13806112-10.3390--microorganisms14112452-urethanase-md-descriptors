@@ -1,0 +1,5 @@
+panel,table_values,markers_found,within_tolerance,tolerance,max_abs_diff,units
+2A,20,20,20,0.0319,0.00653,Mbar^-1
+2B,20,20,20,0.159,0.0334,A^2
+2C,20,20,20,0.00603,0.00156,(dimensionless)
+2D,30,30,30,0.05,,"z (printed label vs recomputed, 1 decimal)"
