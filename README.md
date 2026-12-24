@@ -5,7 +5,7 @@
 - All 60 numeric cells of Supplementary Table S5 (six columns of local isothermal compressibility βT, solvent-accessible surface area SASA and radial distribution function peak height, water and DES, for ten residues) equal the first 60 draws of R's `set.seed(888)` followed by six `rnorm(10, mean, sd)` calls with round means and SDs.
 - The six columns follow each other in one stream, in the table's left-to-right column order (draws 0-59), and every value matches at every digit printed in the table (up to 10).
 - The paper presents Table S5 as per-residue molecular-dynamics results ("Local isothermal compressibility was evaluated from volume fluctuations in the NPT ensemble", Methods 2.6) and uses them to choose the residues it engineers. No sentence of the paper says these values were simulated with a random-number generator.
-- Figure 2A-C plots exactly these 60 values (every marker within one pixel of its Table S5 value), all 30 z-score labels of Figure 2D follow from them, and all 15 numbers and rankings quoted in Results 3.2 equal Table S5.
+- Figure 2A-C plots exactly these 60 values (every marker within one pixel of its Table S5 value), all 30 z-score labels of Figure 2D follow from them, and all numbers and rankings quoted in Results 3.2 equal Table S5.
 
 ## Paper
 
@@ -171,10 +171,11 @@ Fig. 2 of Tan et al. 2026 (CC BY 4.0), with the Table S5 values drawn on top.
 `python checks.py` prints:
 
 ```
-1. Results 3.2 quotes 15 numbers or rankings taken from Table S5; 15 of 15 equal Table S5 rounded to 2 decimals:
+1. 16 checks of the numbers and rankings Results 3.2 quotes from Table S5; 16 of 16 equal Table S5 rounded to 2 decimals:
    ok  BetaT water range 4.53 to 5.84                   Table S5: 4.53 to 5.84
    ok  BetaT ChCl:EG range 11.51 to 16.83               Table S5: 11.51 to 16.83
    ok  position 142 BetaT 4.78 -> 16.83                 Table S5: 4.78 -> 16.83
+   ok  position 305 BetaT 4.53 -> 16.57                 Table S5: 4.53 -> 16.57
    ok  position 415 BetaT 5.84 -> 14.29                 Table S5: 5.84 -> 14.29
    ok  position 410 BetaT 11.51 (DES), 5.65 (water)     Table S5: 11.51, 5.65
    ok  SASA water range 29.70 to 43.09                  Table S5: 29.70 to 43.09
@@ -209,7 +210,7 @@ Fig. 2 of Tan et al. 2026 (CC BY 4.0), with the Table S5 values drawn on top.
 
 In short:
 
-1. Every number Results 3.2 quotes from Table S5 (ranges, per-residue values, the largest and smallest ΔRDF) equals the table rounded to 2 decimals (15 of 15).
+1. Every number Results 3.2 quotes from Table S5 (ranges, per-residue values, the largest and smallest ΔRDF) equals the table rounded to 2 decimals (16 of 16 checks).
 2. All 30 DES-minus-water changes are positive, as the text states; the generating means of each pair differ by many SDs.
 3. Figure 2D's 30 labels and the six rankings stated in Results 3.2 (strongest and weakest response per descriptor) follow from the generated values.
 4. Each column's sample mean and SD are close to the round mean and SD of the `rnorm()` call.

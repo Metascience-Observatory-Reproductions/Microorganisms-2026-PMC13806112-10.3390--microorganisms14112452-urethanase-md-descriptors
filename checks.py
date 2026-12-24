@@ -34,6 +34,7 @@ quoted = [
     ("BetaT water range 4.53 to 5.84", lo_hi(col["BetaT_Water"]), "4.53 to 5.84"),
     ("BetaT ChCl:EG range 11.51 to 16.83", lo_hi(col["BetaT_DES"]), "11.51 to 16.83"),
     ("position 142 BetaT 4.78 -> 16.83", f"{col['BetaT_Water'][1]:.2f} -> {col['BetaT_DES'][1]:.2f}", "4.78 -> 16.83"),
+    ("position 305 BetaT 4.53 -> 16.57", f"{col['BetaT_Water'][6]:.2f} -> {col['BetaT_DES'][6]:.2f}", "4.53 -> 16.57"),
     ("position 415 BetaT 5.84 -> 14.29", f"{col['BetaT_Water'][9]:.2f} -> {col['BetaT_DES'][9]:.2f}", "5.84 -> 14.29"),
     ("position 410 BetaT 11.51 (DES), 5.65 (water)", f"{col['BetaT_DES'][8]:.2f}, {col['BetaT_Water'][8]:.2f}", "11.51, 5.65"),
     ("SASA water range 29.70 to 43.09", lo_hi(col["SASA_Water"]), "29.70 to 43.09"),
@@ -52,7 +53,7 @@ quoted += [
 d_sasa = col["SASA_DES"] - col["SASA_Water"]
 quoted.append(("largest absolute SASA increase at 141", res[int(d_sasa.argmax())], "141"))
 agree = sum(a == b for _, a, b in quoted)
-obs(f"Results 3.2 quotes {len(quoted)} numbers or rankings taken from Table S5; {agree} of {len(quoted)} "
+obs(f"{len(quoted)} checks of the numbers and rankings Results 3.2 quotes from Table S5; {agree} of {len(quoted)} "
     "equal Table S5 rounded to 2 decimals:")
 for what, got, want in quoted:
     print(f"   {'ok ' if got == want else 'DIFF'} {what:<48} Table S5: {got}")
