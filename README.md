@@ -3,7 +3,7 @@
 **Summary**
 
 - All 60 numeric cells of Supplementary Table S5 (six columns of local isothermal compressibility βT, solvent-accessible surface area SASA and radial distribution function peak height, water and DES, for ten residues) equal the first 60 draws of R's `set.seed(888)` followed by six `rnorm(10, mean, sd)` calls with round means and SDs.
-- The six columns follow each other in one stream, in the table's left-to-right column order (draws 0-59), and every value matches at the table's 10 printed digits.
+- The six columns follow each other in one stream, in the table's left-to-right column order (draws 0-59), and every value matches at every digit printed in the table (up to 10).
 - The paper presents Table S5 as per-residue molecular-dynamics results ("Local isothermal compressibility was evaluated from volume fluctuations in the NPT ensemble", Methods 2.6) and uses them to choose the residues it engineers. No sentence of the paper says these values were simulated with a random-number generator.
 - Figure 2A-C plots exactly these 60 values (every marker within one pixel of its Table S5 value), all 30 z-score labels of Figure 2D follow from them, and all 15 numbers and rankings quoted in Results 3.2 equal Table S5.
 
