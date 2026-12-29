@@ -291,6 +291,7 @@ cover the rest of the reproduction.
 | `checks.py` | checks without a generator: text numbers, Figure 2D z scores, column summaries, number format, Tables S3-S4 screen, Figure 2 comparison |
 | `figure_2d_labels.csv` | the 30 cell labels of Figure 2D, transcribed from the article PDF |
 | `make_overlays.py` | draws Table S5 on Figure 2 and writes `figure_comparison.csv` (needs the article PDF in `sources/`) |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | per-panel agreement of Figure 2 with Table S5 |
 | `overlays/figure_2_overlay.png` | Figure 2 as published and with Table S5 drawn on top |
 | `screen/` | Tables S3 and S4 transcribed, and the rngdetect screen result for them |
@@ -304,7 +305,7 @@ pip install -r requirements.txt
 python replay.py
 python checks.py
 Rscript replay.R
-python make_overlays.py   # needs sources/10.3390--microorganisms14112452.pdf
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
